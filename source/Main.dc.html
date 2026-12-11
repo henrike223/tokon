@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tokon e.V. - Kampfkunst in Emden</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<style>
+/* hallmark: theme custom (Entwurf Tokon) | motion stufe-3
+   waive motion-reveal-count: mehrere gestaffelte Reveals, vom Kunden als Stufe 3 gewaehlt
+   waive motion-mask: Bildmasken und Kanji-Reveals per clip-path, vom Kunden als Stufe 3 gewaehlt
+   waive motion-loop: Laufband, Puls-Ring und Tusche-Drift laufen dauerhaft (Laufband pausiert bei Hover), vom Kunden gewuenscht
+   floor: nur transform, opacity, clip-path; prefers-reduced-motion schaltet alles ab; ohne Scroll-Timeline-Support bleibt alles sichtbar */
+body{margin:0}
+html{scroll-behavior:smooth}
+a{color:#BC002D}a:hover{color:#8E0022}
+a:focus-visible,button:focus-visible{outline:3px solid #BC002D;outline-offset:3px}
+section[id]{scroll-margin-top:84px}
+
+/* Kopfzeile: klebt oben, verschwindet beim Runterscrollen, kommt beim Hochscrollen zurueck */
+.tk-head{transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+
+/* Social-Media-Buttons */
+.tk-social a{transition:background-color .2s ease,color .2s ease}
+.tk-social a:hover,.tk-social a:focus-visible{background-color:#FFFFFF;color:#000000 !important}
+
+/* Tugenden-Band: Foto als Parallax-Hintergrund */
+.tk-tug-bg{position:absolute;left:0;right:0;top:-18%;bottom:-18%;background-image:url(/_blob/c258c45d550894cc837aee4a5a46434d);background-size:cover;background-position:center;filter:grayscale(1)}
+
+/* Buttons: Fuellung waechst per transform */
+.tk-btn{position:relative;isolation:isolate;overflow:hidden}
+.tk-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#8E0022;transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.65,0,.25,1)}
+.tk-btn:hover::before,.tk-btn:focus-visible::before{transform:scaleX(1)}
+.tk-btn-o::before{background:#000000}
+.tk-btn-o:hover,.tk-btn-o:focus-visible{color:#FFFFFF !important}
+.tk-btn-w::before{background:#000000}
+.tk-btn-w:hover,.tk-btn-w:focus-visible{color:#FFFFFF !important}
+.tk-btn-l::before{background:#FFFFFF}
+.tk-btn-l:hover,.tk-btn-l:focus-visible{color:#BC002D !important}
+
+/* Kopfzeile und Hero: Einstieg */
+.tk-hdr{animation:tk-down .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tk-down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+.tk-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.tk-wi{display:inline-block;animation:tk-wordup 1.1s cubic-bezier(.2,.75,.15,1) both}
+.tk-wi1{animation-delay:.15s}.tk-wi2{animation-delay:.25s}.tk-wi3{animation-delay:.35s}.tk-wi4{animation-delay:.45s}.tk-wi5{animation-delay:.55s}
+@keyframes tk-wordup{from{transform:translateY(110%) rotate(4deg)}to{transform:none}}
+.tk-facts>div{animation:tk-up .8s cubic-bezier(.2,.7,.2,1) both}
+.tk-facts>div:nth-child(1){animation-delay:.75s}.tk-facts>div:nth-child(2){animation-delay:.87s}.tk-facts>div:nth-child(3){animation-delay:.99s}
+.tk-in{animation:tk-up .9s cubic-bezier(.2,.7,.2,1) both}
+.tk-in2{animation-delay:.12s}.tk-in3{animation-delay:.24s}.tk-in4{animation-delay:.5s}
+@keyframes tk-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* Hero: Pinselstrich-Aufbau von 闘魂 */
+.tk-k{display:inline-block;animation:tk-brush 1.5s cubic-bezier(.7,0,.2,1) both}
+.tk-k1{animation-delay:.35s}.tk-k2{animation-delay:1.05s}
+@keyframes tk-brush{0%{clip-path:inset(0 0 100% 0);opacity:0;transform:translateY(-6px) scaleY(1.04)}8%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+.tk-kdia{transform:rotate(45deg);animation:tk-dia 1s cubic-bezier(.2,.7,.2,1.4) 2.2s both}
+@keyframes tk-dia{from{opacity:0;transform:scale(0) rotate(-135deg)}to{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* Hero: Tusche im Wasser (Code statt Video) */
+.tk-blot{position:absolute;animation:tk-bloom 4.2s cubic-bezier(.16,.84,.3,1) both}
+.tk-blot svg{display:block;width:100%;height:auto;overflow:visible;animation:tk-drift 16s ease-in-out 4.2s infinite alternate}
+.tk-b2{animation-delay:.5s}.tk-b3{animation-delay:1s}.tk-b4{animation-delay:1.6s}
+.tk-b2 svg{animation-duration:19s}.tk-b3 svg{animation-duration:23s}.tk-b4 svg{animation-duration:21s}
+@keyframes tk-bloom{0%{opacity:0;transform:scale(.18) rotate(-10deg)}35%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes tk-drift{from{transform:translate(0,0) rotate(0deg) scale(1)}to{transform:translate(-16px,12px) rotate(5deg) scale(1.05)}}
+
+/* Disziplinen: Liste */
+.tk-dbtn{position:relative}
+.tk-dbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#BC002D;transform:scaleX(0);transform-origin:left center;transition:transform .5s cubic-bezier(.65,0,.25,1)}
+.tk-dbtn:hover .tk-dbar,.tk-dbtn:focus-visible .tk-dbar,.tk-dbtn[aria-pressed="true"] .tk-dbar{transform:scaleX(1)}
+.tk-dname{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tk-dbtn:hover .tk-dname{transform:translateX(8px)}
+
+/* Disziplinen: Panelwechsel mit Bildmaske */
+.tk-fig{animation:tk-wipe 1s cubic-bezier(.7,0,.2,1) both}
+.tk-fig img{animation:tk-zoom 1.8s cubic-bezier(.2,.7,.2,1) both}
+.tk-pja{animation:tk-brush 1.1s cubic-bezier(.7,0,.2,1) .45s both}
+.tk-pc>*{animation:tk-up .7s cubic-bezier(.2,.7,.2,1) both}
+.tk-pc>*:nth-child(1){animation-delay:.25s}.tk-pc>*:nth-child(2){animation-delay:.33s}.tk-pc>*:nth-child(3){animation-delay:.41s}.tk-pc>*:nth-child(4){animation-delay:.49s}
+@keyframes tk-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tk-zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+
+/* Laufband mit den Disziplinen */
+.tk-track{animation:tk-marq 38s linear infinite}
+.tk-tick:hover .tk-track{animation-play-state:paused}
+@keyframes tk-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Disziplinen: Schlagwort-Chips */
+.tk-chips li{animation:tk-chip .55s cubic-bezier(.2,.7,.2,1.3) both}
+.tk-chips li:nth-child(1){animation-delay:.6s}.tk-chips li:nth-child(2){animation-delay:.68s}.tk-chips li:nth-child(3){animation-delay:.76s}
+@keyframes tk-chip{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
+.tk-fig img{animation:tk-zoom 1.8s cubic-bezier(.2,.7,.2,1) both,tk-kb 22s ease-in-out 1.8s infinite alternate}
+@keyframes tk-kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.5%,-1%)}}
+
+/* Tugenden: Kanji heben sich beim Ueberfahren */
+.tk-v .tk-vk{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tk-v:hover .tk-vk{transform:translateY(-8px) scale(1.06)}
+
+/* Kontakt: WhatsApp-Puls */
+.tk-pulse{position:relative;display:inline-flex}
+.tk-pulse::after{content:"";position:absolute;inset:0;border:2px solid #FFFFFF;pointer-events:none;animation:tk-ring 2.6s cubic-bezier(.2,.7,.2,1) 1s infinite}
+@keyframes tk-ring{0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.14,1.4)}}
+
+/* Tugenden-Band: Tusche-Textur */
+.tk-wash{animation:tk-washdrift 40s ease-in-out infinite alternate}
+@keyframes tk-washdrift{from{transform:translateX(0)}to{transform:translateX(-8%)}}
+
+/* Scrollgebundene Animationen nur, wenn der Browser sie kann. Sonst bleibt alles sichtbar. */
+@supports (animation-timeline: view()){
+.tk-par{animation:tk-par linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+@keyframes tk-par{from{transform:translateY(0)}to{transform:translateY(-90px)}}
+.tk-rise{animation:tk-up linear both;animation-timeline:view();animation-range:entry 5% entry 75%}
+.tk-reveal{animation:tk-mask linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+@keyframes tk-mask{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tk-vk{animation:tk-inkin linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+.tk-vt{animation:tk-up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+.tk-v:nth-child(2) .tk-vk{animation-range:entry 10% cover 23%}.tk-v:nth-child(3) .tk-vk{animation-range:entry 20% cover 26%}
+.tk-v:nth-child(4) .tk-vk{animation-range:entry 30% cover 29%}.tk-v:nth-child(5) .tk-vk{animation-range:entry 40% cover 32%}
+.tk-v:nth-child(6) .tk-vk{animation-range:entry 50% cover 35%}.tk-v:nth-child(7) .tk-vk{animation-range:entry 60% cover 38%}
+@keyframes tk-inkin{0%{clip-path:inset(0 0 100% 0);opacity:.2;transform:translateY(-8px)}100%{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+.tk-tl{view-timeline:--tkline block}
+.tk-fill{transform:scaleY(0);animation:tk-grow linear both;animation-timeline:--tkline;animation-range:cover 15% cover 70%}
+@keyframes tk-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.tk-dot{animation:tk-pop linear both;animation-timeline:view();animation-range:entry 60% cover 40%}
+.tk-inkwrap{animation:tk-inkout linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+@keyframes tk-inkout{to{opacity:.35;transform:scale(1.18) rotate(-4deg)}}
+.tk-h{animation:tk-hmask linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+@keyframes tk-hmask{from{clip-path:inset(0 0 100% 0);transform:translateY(40px)}to{clip-path:inset(0 0 -20% 0);transform:none}}
+.tk-li{animation:tk-slide linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes tk-slide{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.tk-num{animation:tk-spin linear both;animation-timeline:view();animation-range:entry 20% cover 30%}
+@keyframes tk-spin{from{opacity:0;transform:scale(.3) rotate(-90deg)}to{opacity:1;transform:none}}
+.tk-row{animation:tk-up linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+.tk-yr{display:inline-block;animation:tk-slide linear both;animation-timeline:view();animation-range:entry 20% cover 35%}
+.tk-stars svg{animation:tk-star linear both;animation-timeline:view();animation-range:entry 40% cover 35%}
+.tk-stars svg:nth-child(2){animation-range:entry 50% cover 38%}.tk-stars svg:nth-child(3){animation-range:entry 60% cover 41%}
+.tk-stars svg:nth-child(4){animation-range:entry 70% cover 44%}.tk-stars svg:nth-child(5){animation-range:entry 80% cover 47%}
+@keyframes tk-star{from{opacity:0;transform:scale(0) rotate(-72deg)}to{opacity:1;transform:none}}
+.tk-ql{animation:tk-qmask linear both;animation-timeline:view();animation-range:entry 30% cover 35%}
+@keyframes tk-qmask{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+.tk-wm{animation:tk-wmpar linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+@keyframes tk-wmpar{from{transform:translateY(18%) rotate(-6deg)}to{transform:translateY(-14%) rotate(4deg)}}
+.tk-ctas>*{animation:tk-up linear both;animation-timeline:view();animation-range:entry 20% cover 30%}
+@keyframes tk-pop{from{transform:scale(0) rotate(45deg)}to{transform:scale(1) rotate(45deg)}}
+.tk-tug{view-timeline:--tktug block}
+.tk-tug-bg{animation:tk-tugpar auto linear both;animation-timeline:--tktug;animation-range:cover 0% cover 100%}
+@keyframes tk-tugpar{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
+}
+
+/* Disziplinen: Akkordeon auf schmalen Bildschirmen */
+.tk-inl{display:none}
+.tk-inl{animation:tk-open .6s cubic-bezier(.7,0,.2,1) both}
+@keyframes tk-open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:1100px){
+.tk-side{display:none !important}
+.tk-inl{display:block}
+}
+
+/* Trainingszeiten: auf dem Handy als Karten */
+@media (max-width:640px){
+.tk-tbl{overflow-x:visible !important}
+.tk-tbl table,.tk-tbl tbody,.tk-tbl tr,.tk-tbl th,.tk-tbl td{display:block}
+.tk-tbl table{min-width:0 !important}
+.tk-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tk-tbl tr{padding:16px 18px}
+.tk-tbl tbody tr:first-child{border-top:0 !important}
+.tk-tbl th{padding:0 0 8px !important;font-weight:700 !important;font-size:18px}
+.tk-tbl td{display:flex;gap:12px;padding:3px 0 !important}
+.tk-tbl td::before{content:attr(data-label);flex:0 0 84px;font-size:14px;color:#5C5C5C}
+}
+
+/* Tugenden: auf dem Handy als getrennte Karten */
+@media (max-width:640px){
+.tk-tug ul{flex-direction:column;gap:12px !important}
+.tk-v{flex:none !important;display:grid !important;grid-template-columns:88px 1fr;align-items:center;gap:4px 16px !important;padding:18px !important;border:1px solid #3A3A3A !important;background:rgba(0,0,0,.6)}
+.tk-v .tk-vk{grid-row:1 / span 2;align-self:center !important;height:auto !important;writing-mode:horizontal-tb !important;font-size:40px !important;line-height:1 !important}
+.tk-vt{grid-column:2}
+}
+
+.tk-mbar{display:none}
+@media (max-width:640px){
+.tk-mbar{animation:tk-mbar .7s cubic-bezier(.2,.7,.2,1) 1.2s both;display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#000000;border-top:1px solid #333333}
+.tk-mbar a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:56px;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:500}
+.tk-mbar a+a{border-left:1px solid #333333}
+.tk-page{padding-bottom:56px}
+.tk-blot{opacity:.7}
+.tk-par{animation:none !important}
+}
+@keyframes tk-mbar{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none !important;transition:none !important}
+.tk-fill{transform:scaleY(1) !important}
+}
+</style>
+</helmet>
+<div id="top" class="tk-page" style="font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; color: #262626; background: #FFFFFF; font-size: 17px; line-height: 1.65; min-width: 0; overflow-x: clip">
+
+<svg aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<filter id="tk-ink" x="-60%" y="-60%" width="220%" height="220%">
+<feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="4" seed="3" result="n"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation="3"></feGaussianBlur>
+</filter>
+<filter id="tk-wash-f" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.0035 0.011" numOctaves="5" seed="11"></feTurbulence>
+<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.15"></feColorMatrix>
+</filter>
+</defs>
+</svg>
+
+<header class="tk-hdr tk-head" onFocus="{{showHeader}}" style="position: sticky; top: 0; z-index: 30; background: #FFFFFF; border-bottom: 1px solid #E3E3E3; translate: 0 {{headerY}}">
+<div style="max-width: 1280px; margin: 0 auto; padding: 10px clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="#top" aria-label="Tokon e.V. Startseite" style="display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #000000">
+<img src="/_blob/ef64f9cfc1a0863b90ee0b0978885d36" alt="" width="46" height="48" style="display: block; width: 46px; height: 48px; object-fit: contain">
+<span style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 24px; line-height: 1.1">Tokon e.V.</span>
+</a>
+<nav aria-label="Hauptnavigation" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px">
+<a href="#disziplinen" style="color: #000000; text-decoration: none; font-weight: 500; font-size: 16px; padding: 12px 0">Disziplinen</a>
+<a href="#training" style="color: #000000; text-decoration: none; font-weight: 500; font-size: 16px; padding: 12px 0">Training</a>
+<a href="#verein" style="color: #000000; text-decoration: none; font-weight: 500; font-size: 16px; padding: 12px 0">Verein</a>
+<a href="#kontakt" style="color: #000000; text-decoration: none; font-weight: 500; font-size: 16px; padding: 12px 0">Kontakt</a>
+<a href="#kontakt" class="tk-btn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">Probetraining</a>
+</nav>
+</div>
+</header>
+
+<section aria-labelledby="hero-title" style="position: relative">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 7vw, 104px) clamp(20px, 5vw, 64px) clamp(56px, 7vw, 96px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; gap: 48px 64px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 56px; position: relative; z-index: 1">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<h1 id="hero-title" style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(36px, 4.9vw, 72px); line-height: 1.06; letter-spacing: -0.015em; color: #000000"><span class="tk-w"><span class="tk-wi tk-wi1">Kampfkunst</span></span> <span class="tk-w"><span class="tk-wi tk-wi2">und</span></span><br> <span class="tk-w"><span class="tk-wi tk-wi3">Selbstschutz</span></span><br> <span class="tk-w"><span class="tk-wi tk-wi4">in</span></span> <span class="tk-w"><span class="tk-wi tk-wi5">Emden.</span></span></h1>
+<p class="tk-in tk-in2" style="margin: 0; max-width: 32em; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: #262626">Karate, Kickboxen, MMA, Schwertkunst und traditionelle Waffen: sieben Disziplinen unter einem Dach. Seit 1998 mitten in Emden.</p>
+<div class="tk-in tk-in3" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#kontakt" class="tk-btn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px">Probetraining anfragen</a>
+<a href="#disziplinen" class="tk-btn tk-btn-o" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border: 2px solid #000000; box-sizing: border-box; color: #000000; text-decoration: none; font-weight: 700; font-size: 17px">Disziplinen ansehen</a>
+</div>
+</div>
+<dl class="tk-facts" style="margin: 0; display: flex; flex-wrap: wrap; gap: 20px 48px; padding-top: 24px; border-top: 1px solid #D6D6D6">
+<div style="flex: 1 1 160px">
+<dt style="font-size: 14px; color: #5C5C5C">Gegründet</dt>
+<dd style="margin: 2px 0 0; font-weight: 700; color: #000000">21. November 1998</dd>
+</div>
+<div style="flex: 1 1 240px">
+<dt style="font-size: 14px; color: #5C5C5C">Anerkannt als</dt>
+<dd style="margin: 4px 0 0; display: flex; align-items: center; gap: 10px; font-weight: 700; color: #000000"><img src="/_blob/b899830a3b2b92282804e1046bf64950" alt="Siegel der IMAF Germany" width="36" height="36" style="display: block; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%">Trainingsstätte der IMAF Germany</dd>
+</div>
+<div style="flex: 1 1 180px">
+<dt style="font-size: 14px; color: #5C5C5C">Dojo</dt>
+<dd style="margin: 2px 0 0; font-weight: 700; color: #000000">Hansastr. 14a, Emden</dd>
+</div>
+</dl>
+</div>
+<div style="flex: 1 1 260px; min-height: 420px; position: relative; display: flex; justify-content: center; align-items: flex-start">
+<div aria-hidden="true" class="tk-inkwrap" style="position: absolute; inset: -12% -22% -12% -18%; pointer-events: none; z-index: 0">
+<div class="tk-blot" style="left: 6%; top: 4%; width: 62%">
+<svg viewBox="0 0 200 200" focusable="false"><g filter="url(#tk-ink)"><circle cx="100" cy="100" r="74" fill="#000000" fill-opacity="0.05"></circle><circle cx="104" cy="96" r="50" fill="#000000" fill-opacity="0.06"></circle><circle cx="110" cy="92" r="24" fill="#000000" fill-opacity="0.08"></circle></g></svg>
+</div>
+<div class="tk-blot tk-b2" style="left: 40%; top: 30%; width: 54%">
+<svg viewBox="0 0 200 200" focusable="false"><g filter="url(#tk-ink)"><circle cx="100" cy="100" r="70" fill="#000000" fill-opacity="0.045"></circle><circle cx="92" cy="108" r="42" fill="#000000" fill-opacity="0.06"></circle></g></svg>
+</div>
+<div class="tk-blot tk-b3" style="left: 2%; top: 52%; width: 46%">
+<svg viewBox="0 0 200 200" focusable="false"><g filter="url(#tk-ink)"><circle cx="100" cy="100" r="66" fill="#000000" fill-opacity="0.04"></circle><circle cx="108" cy="98" r="34" fill="#000000" fill-opacity="0.06"></circle></g></svg>
+</div>
+<div class="tk-blot tk-b4" style="left: 30%; top: 62%; width: 30%">
+<svg viewBox="0 0 200 200" focusable="false"><g filter="url(#tk-ink)"><circle cx="100" cy="100" r="60" fill="{{accent}}" fill-opacity="0.10"></circle><circle cx="96" cy="104" r="28" fill="{{accent}}" fill-opacity="0.12"></circle></g></svg>
+</div>
+</div>
+<div class="tk-par" style="position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 20px">
+<div lang="ja" aria-hidden="true" style="writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(150px, 17vw, 270px); line-height: 1; color: {{accent}}"><span class="tk-k tk-k1">闘</span><span class="tk-k tk-k2">魂</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<span aria-hidden="true" class="tk-kdia" style="display: block; width: 12px; height: 12px; margin-top: 8px; background: {{accent}}"></span>
+<p class="tk-in tk-in4" style="margin: 0; writing-mode: vertical-rl; font-size: 15px; letter-spacing: 0.08em; color: #5C5C5C">Tōkon: der Kampfgeist</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" class="tk-tick" style="overflow: hidden; background: #000000; color: #FFFFFF; border-top: 1px solid #000000">
+<div class="tk-track" style="display: flex; width: max-content">
+<sc-for list="{{ticker}}" as="t" hint-placeholder-count="14">
+<span style="display: inline-flex; align-items: center; gap: 22px; padding: 18px 22px 18px 0; white-space: nowrap">
+<span style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(22px, 2.4vw, 34px); line-height: 1">{{t.name}}</span>
+<span lang="ja" style="font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: clamp(16px, 1.6vw, 22px); line-height: 1; color: #A3A3A3">{{t.ja}}</span>
+<span style="display: block; width: 9px; height: 9px; margin-left: 2px; background: {{accent}}; transform: rotate(45deg)"></span>
+</span>
+</sc-for>
+</div>
+</div>
+
+<section id="disziplinen" aria-labelledby="dis-title" style="background: #F2F2F2">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<div class="tk-rise" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<h2 id="dis-title" class="tk-h" style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -0.01em; color: #000000">Sieben Wege, ein Dojo.</h2>
+<p style="margin: 0; max-width: 30em; color: #262626">Traditionell oder modern, mit oder ohne Waffe: Wähl eine Disziplin und sieh, was dich im Training erwartet.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 40px 56px">
+<ul style="flex: 1 1 320px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid #C9C9C9">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="7">
+<li class="tk-li" style="border-bottom: 1px solid #C9C9C9">
+<button type="button" class="tk-dbtn" onClick="{{item.pick}}" aria-pressed="{{item.pressed}}" data-tk-open="{{item.pressed}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 4px; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: {{item.nameColor}}">
+<span class="tk-dname" style="font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: clamp(22px, 2vw, 28px); line-height: 1.2">{{item.name}}</span>
+<span style="font-size: 14px; color: #5C5C5C; text-align: right">{{item.cat}}</span>
+<span aria-hidden="true" class="tk-dbar"></span>
+</button>
+<sc-if value="{{item.open}}" hint-placeholder-val="{{ false }}">
+<div class="tk-inl" style="background: #000000; color: #FFFFFF; margin-bottom: 16px">
+<figure class="tk-fig" style="margin: 0; position: relative; height: 240px; overflow: hidden; background: #111111">
+<sc-if value="{{item.p.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{item.p.img}}" alt="{{item.p.alt}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{item.p.pos}}; filter: grayscale(1) contrast(1.08)"></sc-if>
+<span lang="ja" aria-hidden="true" class="tk-pja" style="position: absolute; top: 20px; right: 18px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 48px; line-height: 1; color: #FFFFFF">{{item.p.ja}}</span>
+<sc-if value="{{item.p.hasImg}}" hint-placeholder-val="{{ true }}"><figcaption style="position: absolute; left: 12px; bottom: 12px; padding: 3px 8px; background: #000000; font-size: 12px; line-height: 1.4; color: #D6D6D6">Symbolbild</figcaption></sc-if>
+</figure>
+<div class="tk-pc" style="box-sizing: border-box; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 16px; color: #A3A3A3">{{item.p.reading}}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #FFFFFF">{{item.p.text}}</p>
+<div>
+<p style="margin: 0 0 10px; font-size: 15px; color: #A3A3A3">Im Training</p>
+<ul class="tk-chips" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{item.p.focus}}" as="f" hint-placeholder-count="3">
+<li style="padding: 8px 14px; border: 1px solid #555555; font-size: 15px; line-height: 1.4; color: #FFFFFF">{{f.label}}</li>
+</sc-for>
+</ul>
+</div>
+<div>
+<p style="margin: 0 0 10px; font-size: 15px; color: #A3A3A3">Trainingszeiten</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{item.p.times}}" as="t" hint-placeholder-count="2">
+<li style="display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 16px; line-height: 1.5; color: #FFFFFF"><span style="font-weight: 700">{{t.g}}</span><span>{{t.s}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div><a href="{{item.p.wa}}" class="tk-btn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px">Per WhatsApp anfragen</a></div>
+</div>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+<div aria-live="polite" class="tk-side" style="flex: 999 1 600px; min-width: 0; background: #000000; color: #FFFFFF">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="1">
+<sc-if value="{{p.on}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 560px">
+<figure class="tk-fig" style="flex: 1 1 280px; margin: 0; position: relative; min-height: 380px; overflow: hidden; background: #111111">
+<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{p.img}}" alt="{{p.alt}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{p.pos}}; filter: grayscale(1) contrast(1.08)"></sc-if>
+<span lang="ja" aria-hidden="true" class="tk-pja" style="position: absolute; top: 24px; right: 20px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 64px); line-height: 1; color: #FFFFFF">{{p.ja}}</span>
+<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><figcaption style="position: absolute; left: 12px; bottom: 12px; padding: 3px 8px; background: #000000; font-size: 12px; line-height: 1.4; color: #D6D6D6">Symbolbild</figcaption></sc-if>
+</figure>
+<div class="tk-pc" style="flex: 999 1 320px; min-width: 0; box-sizing: border-box; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; gap: 24px">
+<div>
+<p style="margin: 0 0 8px; font-size: 15px; color: #A3A3A3">{{p.cat}}</p>
+<h3 style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(34px, 3.4vw, 50px); line-height: 1.1; color: #FFFFFF">{{p.name}}</h3>
+<p style="margin: 10px 0 0; font-size: 16px; color: #A3A3A3">{{p.reading}}</p>
+</div>
+<p style="margin: 0; max-width: 32em; font-size: 18px; line-height: 1.65; color: #FFFFFF">{{p.text}}</p>
+<div>
+<p style="margin: 0 0 10px; font-size: 15px; color: #A3A3A3">Im Training</p>
+<ul class="tk-chips" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{p.focus}}" as="f" hint-placeholder-count="3">
+<li style="padding: 8px 14px; border: 1px solid #555555; font-size: 15px; line-height: 1.4; color: #FFFFFF">{{f.label}}</li>
+</sc-for>
+</ul>
+</div>
+<div>
+<p style="margin: 0 0 10px; font-size: 15px; color: #A3A3A3">Trainingszeiten</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{p.times}}" as="t" hint-placeholder-count="2">
+<li style="display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 16px; line-height: 1.5; color: #FFFFFF"><span style="font-weight: 700">{{t.g}}</span><span>{{t.s}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="margin-top: auto; padding-top: 8px">
+<a href="{{p.wa}}" class="tk-btn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px">Per WhatsApp anfragen</a>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="training" aria-labelledby="tr-title">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 80px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<h2 id="tr-title" class="tk-h" style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -0.01em; color: #000000">Dein erstes Training.</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 28px">
+<li class="tk-rise" style="display: flex; gap: 20px">
+<span aria-hidden="true" class="tk-num" style="flex: 0 0 36px; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 40px; line-height: 1; color: {{accent}}">1</span>
+<div>
+<h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.4; color: #000000">Melde dich bei uns</h3>
+<p style="margin: 0; color: #262626">Per WhatsApp, Telefon oder E-Mail. Sag kurz, welche Disziplin dich interessiert.</p>
+</div>
+</li>
+<li class="tk-rise" style="display: flex; gap: 20px">
+<span aria-hidden="true" class="tk-num" style="flex: 0 0 36px; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 40px; line-height: 1; color: {{accent}}">2</span>
+<div>
+<h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.4; color: #000000">Komm zum Probetraining</h3>
+<p style="margin: 0; color: #262626">Wir nennen dir einen Termin. Bring bequeme Sportkleidung und etwas zu trinken mit.</p>
+</div>
+</li>
+<li class="tk-rise" style="display: flex; gap: 20px">
+<span aria-hidden="true" class="tk-num" style="flex: 0 0 36px; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 40px; line-height: 1; color: {{accent}}">3</span>
+<div>
+<h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.4; color: #000000">Bleib dabei</h3>
+<p style="margin: 0; color: #262626">Wenn es passt, bekommst du alle Infos zur Mitgliedschaft direkt im Dojo.</p>
+</div>
+</li>
+</ol>
+</div>
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h3 style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 28px; line-height: 1.2; color: #000000">Trainingszeiten</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 16px">
+<div class="tk-rise" style="flex: 1 1 118px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 12px; border-top: 3px solid #000000">
+<h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #000000">Montag</h4>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">17:00 - 18:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Karate</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Kinder ab 1. Klasse</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">18:00 - 19:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Toyama-Ryu</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Japanisches Schwert</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">19:00 - 20:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Nihon Taiho Jutsu</p></div>
+</div>
+<div class="tk-rise" style="flex: 1 1 118px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 12px; border-top: 3px solid #000000">
+<h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #000000">Dienstag</h4>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">17:00 - 18:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Kickboxen</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Kinder ab 9 Jahren</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">18:00 - 19:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Karate</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Erwachsene</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">19:00 - 20:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Kobudo</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Erwachsene</p></div>
+</div>
+<div class="tk-rise" style="flex: 1 1 118px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 12px; border-top: 3px solid #000000">
+<h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #000000">Mittwoch</h4>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">20:00 - 22:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">MMA</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Mixed Martial Arts</p></div>
+</div>
+<div class="tk-rise" style="flex: 1 1 118px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 12px; border-top: 3px solid #000000">
+<h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #000000">Donnerstag</h4>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">17:00 - 18:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Karate</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Kinder ab 1. Klasse</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">18:00 - 19:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Kickboxen</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Erwachsene</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">19:00 - 20:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Karate</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Erwachsene, alle 14 Tage Kata</p></div>
+</div>
+<div class="tk-rise" style="flex: 1 1 118px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 12px; border-top: 3px solid #000000">
+<h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #000000">Freitag</h4>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">17:00 - 18:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">F.I.S.T.</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Kinder ab 1. Klasse</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">18:00 - 19:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">Kickboxen</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Erwachsene</p></div>
+<div><p style="margin: 0; font-size: 14px; font-weight: 700; color: {{accent}}">20:00 - 22:00</p><p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; color: #000000">MMA</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5C5C5C">Mixed Martial Arts</p></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5C5C5C">Alle Einheiten finden in der Hansastr. 14a, 26723 Emden statt.</p>
+</div>
+</div>
+</section>
+
+<section class="tk-tug" aria-labelledby="tu-title" style="position: relative; overflow: hidden; background: #000000; color: #FFFFFF">
+<div class="tk-tug-bg" aria-hidden="true"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.74); pointer-events: none"></div>
+<svg aria-hidden="true" focusable="false" class="tk-wash" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; width: 112%; height: 100%; opacity: 0.12; pointer-events: none"><rect width="100%" height="100%" filter="url(#tk-wash-f)"></rect></svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 144px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+<div class="tk-rise" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<h2 id="tu-title" class="tk-h" style="margin: 0; max-width: 14ch; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -0.01em; color: #FFFFFF">Die sieben Tugenden der Samurai.</h2>
+<p style="margin: 0; max-width: 26em; color: #A3A3A3">Was wir auf der Matte üben, gilt auch daneben.</p>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 40px 0">
+<li class="tk-v" style="flex: 1 1 150px; box-sizing: border-box; padding: 0 20px; border-left: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<span lang="ja" aria-hidden="true" class="tk-vk" style="display: block; align-self: flex-start; height: 124px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF">義</span>
+<span class="tk-vt" style="font-size: 15px; color: #A3A3A3">Gi</span>
+<span class="tk-vt" style="font-size: 17px; font-weight: 500; line-height: 1.4; color: #FFFFFF">Aufrichtigkeit und Gerechtigkeit</span>
+</li>
+<li class="tk-v" style="flex: 1 1 150px; box-sizing: border-box; padding: 0 20px; border-left: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<span lang="ja" aria-hidden="true" class="tk-vk" style="display: block; align-self: flex-start; height: 124px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF">礼</span>
+<span class="tk-vt" style="font-size: 15px; color: #A3A3A3">Rei</span>
+<span class="tk-vt" style="font-size: 17px; font-weight: 500; line-height: 1.4; color: #FFFFFF">Höflichkeit</span>
+</li>
+<li class="tk-v" style="flex: 1 1 150px; box-sizing: border-box; padding: 0 20px; border-left: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<span lang="ja" aria-hidden="true" class="tk-vk" style="display: block; align-self: flex-start; height: 124px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF">勇</span>
+<span class="tk-vt" style="font-size: 15px; color: #A3A3A3">Yu</span>
+<span class="tk-vt" style="font-size: 17px; font-weight: 500; line-height: 1.4; color: #FFFFFF">Mut</span>
+</li>
+<li class="tk-v" style="flex: 1 1 150px; box-sizing: border-box; padding: 0 20px; border-left: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<span lang="ja" aria-hidden="true" class="tk-vk" style="display: block; align-self: flex-start; height: 124px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF">名誉</span>
+<span class="tk-vt" style="font-size: 15px; color: #A3A3A3">Meiyo</span>
+<span class="tk-vt" style="font-size: 17px; font-weight: 500; line-height: 1.4; color: #FFFFFF">Ehre</span>
+</li>
+<li class="tk-v" style="flex: 1 1 150px; box-sizing: border-box; padding: 0 20px; border-left: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<span lang="ja" aria-hidden="true" class="tk-vk" style="display: block; align-self: flex-start; height: 124px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF">仁</span>
+<span class="tk-vt" style="font-size: 15px; color: #A3A3A3">Jin</span>
+<span class="tk-vt" style="font-size: 17px; font-weight: 500; line-height: 1.4; color: #FFFFFF">Mitgefühl und Güte</span>
+</li>
+<li class="tk-v" style="flex: 1 1 150px; box-sizing: border-box; padding: 0 20px; border-left: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<span lang="ja" aria-hidden="true" class="tk-vk" style="display: block; align-self: flex-start; height: 124px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF">誠</span>
+<span class="tk-vt" style="font-size: 15px; color: #A3A3A3">Makoto</span>
+<span class="tk-vt" style="font-size: 17px; font-weight: 500; line-height: 1.4; color: #FFFFFF">Wahrheit und Wahrhaftigkeit</span>
+</li>
+<li class="tk-v" style="flex: 1 1 150px; box-sizing: border-box; padding: 0 20px; border-left: 1px solid #333333; display: flex; flex-direction: column; gap: 14px">
+<span lang="ja" aria-hidden="true" class="tk-vk" style="display: block; align-self: flex-start; height: 124px; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF">忠義</span>
+<span class="tk-vt" style="font-size: 15px; color: #A3A3A3">Chūgi</span>
+<span class="tk-vt" style="font-size: 17px; font-weight: 500; line-height: 1.4; color: #FFFFFF">Pflicht und Loyalität</span>
+</li>
+</ul>
+</div>
+</section>
+
+<section id="verein" aria-labelledby="ve-title">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 96px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h2 id="ve-title" class="tk-h" style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -0.01em; color: #000000">Seit 1998 in Emden.</h2>
+<p style="margin: 0; max-width: 34em; color: #262626">Tokon e.V. entstand aus einer Initiative engagierter Kampfkünstler in Ostfriesland. Vielen kleinen Gruppen und Dojos fehlten damals Logistik, Sponsoren und Know-how. Tokon brachte sie zusammen und organisierte Seminare und Wettkämpfe mit.</p>
+<p style="margin: 0; max-width: 34em; color: #262626">Heute ist der Verein eine unabhängige Plattform für ostasiatische Kampfkünste und moderne Selbstschutzkonzepte, nicht an einen einzelnen Stil gebunden.</p>
+<div class="tk-reveal" data-picture-slot style="aspect-ratio: 4 / 3; box-sizing: border-box; border: 2px dashed #C9C9C9; background: #F7F7F7; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 15px; color: #5C5C5C">[Foto: Training im Dojo, Hansastraße]</div>
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 8px">
+<h3 style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 28px; line-height: 1.2; color: #000000">Vorstand</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 20px 40px">
+<li class="tk-rise" style="flex: 1 1 160px">
+<p style="margin: 0; font-weight: 700; color: #000000">Jens Fricke</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5C5C">1. Vorsitzender und Cheftrainer</p>
+</li>
+<li class="tk-rise" style="flex: 1 1 160px">
+<p style="margin: 0; font-weight: 700; color: #000000">Rudolf Raabe</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5C5C">2. Vorsitzender und Pressewart</p>
+</li>
+<li class="tk-rise" style="flex: 1 1 160px">
+<p style="margin: 0; font-weight: 700; color: #000000">Meike Nell</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5C5C">Schriftführerin</p>
+</li>
+</ul>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; padding-top: clamp(0px, 1.2vw, 18px); font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 28px; line-height: 1.2; color: #000000">Meilensteine</h3>
+<div class="tk-tl" style="position: relative; padding-left: 36px">
+<span aria-hidden="true" style="position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: #D6D6D6"></span>
+<span aria-hidden="true" class="tk-fill" style="position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: {{accent}}; transform-origin: top center"></span>
+<ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #D6D6D6">
+<li style="position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid #D6D6D6">
+<span aria-hidden="true" class="tk-dot" style="position: absolute; left: -34px; top: 30px; width: 10px; height: 10px; background: {{accent}}; transform: rotate(45deg)"></span>
+<span class="tk-yr" style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: {{accent}}">1998</span>
+<p style="margin: 0; color: #262626">Gründung am 21. November in Emden.</p>
+</li>
+<li style="position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid #D6D6D6">
+<span aria-hidden="true" class="tk-dot" style="position: absolute; left: -34px; top: 30px; width: 10px; height: 10px; background: {{accent}}; transform: rotate(45deg)"></span>
+<span class="tk-yr" style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: {{accent}}">2001</span>
+<p style="margin: 0; color: #262626">Vollmitglied der IMAF Europe - Branch Germany.</p>
+</li>
+<li style="position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid #D6D6D6">
+<span aria-hidden="true" class="tk-dot" style="position: absolute; left: -34px; top: 30px; width: 10px; height: 10px; background: {{accent}}; transform: rotate(45deg)"></span>
+<span class="tk-yr" style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: {{accent}}">2007</span>
+<p style="margin: 0; color: #262626">IMAF-Weltmeisterschaft in Emden: Tokon unterstützt die Organisation für rund 1.000 Athletinnen und Athleten aus 32 Ländern.</p>
+</li>
+<li style="position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid #D6D6D6">
+<span aria-hidden="true" class="tk-dot" style="position: absolute; left: -34px; top: 30px; width: 10px; height: 10px; background: {{accent}}; transform: rotate(45deg)"></span>
+<span class="tk-yr" style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: {{accent}}">2008</span>
+<p style="margin: 0; color: #262626">Beitritt zum StadtSportBund und zum LandesSportBund.</p>
+</li>
+<li style="position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid #D6D6D6">
+<span aria-hidden="true" class="tk-dot" style="position: absolute; left: -34px; top: 30px; width: 10px; height: 10px; background: {{accent}}; transform: rotate(45deg)"></span>
+<span class="tk-yr" style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: {{accent}}">2009</span>
+<p style="margin: 0; color: #262626">Mitausrichter der IMAF-Europameisterschaft für Kinder und Jugendliche.</p>
+</li>
+<li style="position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid #D6D6D6">
+<span aria-hidden="true" class="tk-dot" style="position: absolute; left: -34px; top: 30px; width: 10px; height: 10px; background: {{accent}}; transform: rotate(45deg)"></span>
+<span class="tk-yr" style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: {{accent}}">Jährlich</span>
+<p style="margin: 0; color: #262626">Internationales Kampfkunst-Turnier für Kinder und Jugendliche in Emden.</p>
+</li>
+</ol>
+</div>
+<div class="tk-rise" style="padding: 24px 28px; background: #F2F2F2">
+<h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700; line-height: 1.4; color: #000000">Engagement</h3>
+<p style="margin: 0; color: #262626">Tokon unterstützt die Kampagne „Gewalt an Kindern?“ und sammelt bei Benefizaktionen für die Knochenmarkspende sowie für Kinder mit cerebralen, Hör- und Sehbeeinträchtigungen.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="gr-title" style="background: #F2F2F2">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 6vw, 88px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 80px">
+<div class="tk-rise" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 id="gr-title" class="tk-h" style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -0.01em; color: #000000">5,0 bei Google.</h2>
+<div role="img" aria-label="5 von 5 Sternen" class="tk-stars" style="display: flex; gap: 6px">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="5">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="{{accent}}"></path></svg>
+</sc-for>
+</div>
+<p style="margin: 0; color: #5C5C5C">Aus 7 Bewertungen auf Google Maps.</p>
+</div>
+<figure style="flex: 999 1 460px; min-width: 0; margin: 0; padding-left: 28px; border-left: 3px solid {{accent}}; display: flex; flex-direction: column; gap: 14px">
+<blockquote style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.35; color: #000000"><span class="tk-ql" style="display: block">Top Verein und Top Trainer</span>
+<span class="tk-ql" style="display: block">Für Groß und klein</span>
+<span class="tk-ql" style="display: block">Sie haben auch immer ein offenes Ohr</span></blockquote>
+<figcaption style="font-size: 15px; color: #5C5C5C">Daniel N., Google-Bewertung vom November 2025</figcaption>
+<a href="https://www.google.com/maps/place/?q=place_id:ChIJs_LrUQA5tkcRv0h98QeaYhw" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700">Alle Bewertungen auf Google</a>
+</figure>
+</div>
+</section>
+
+<section id="kontakt" aria-labelledby="ko-title" style="position: relative; overflow: hidden; background: {{accent}}; color: #FFFFFF">
+<span lang="ja" aria-hidden="true" class="tk-wm" style="position: absolute; right: -2%; top: -6%; writing-mode: vertical-rl; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(260px, 34vw, 520px); line-height: 1; color: #FFFFFF; opacity: 0.07; pointer-events: none">魂</span>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 80px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<h2 id="ko-title" class="tk-h" style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.01em; color: #FFFFFF">Komm zum Probetraining.</h2>
+<p style="margin: 0; max-width: 28em; font-size: 19px; color: #FFFFFF">Schreib uns, welche Disziplin dich interessiert. Wir melden uns mit einem passenden Termin.</p>
+<div class="tk-ctas" style="display: flex; flex-wrap: wrap; gap: 12px">
+<span class="tk-pulse"><a href="https://wa.me/491744974592" class="tk-btn tk-btn-w" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: #FFFFFF; color: {{accent}}; text-decoration: none; font-weight: 700; font-size: 17px">Per WhatsApp schreiben</a></span>
+<a href="tel:+491744974592" class="tk-btn tk-btn-l" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 2px solid #FFFFFF; box-sizing: border-box; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px">0174 4974592 anrufen</a>
+<a href="mailto:office@tokon-emden.de" class="tk-btn tk-btn-l" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 2px solid #FFFFFF; box-sizing: border-box; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px">E-Mail schreiben</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 40px">
+<div style="flex: 1 1 170px">
+<h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 500; color: #FFE3E8">Trainingsstätte</h3>
+<address style="font-style: normal; font-weight: 700; line-height: 1.55; color: #FFFFFF">Hansastr. 14a<br>26723 Emden</address>
+</div>
+<div style="flex: 1 1 170px">
+<h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 500; color: #FFE3E8">Geschäftsstelle</h3>
+<address style="font-style: normal; font-weight: 700; line-height: 1.55; color: #FFFFFF">Am Vorfluter 11<br>26725 Emden</address>
+</div>
+<div style="flex: 1 1 170px">
+<h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 500; color: #FFE3E8">Folge uns</h3>
+<div class="tk-social" style="display: flex; gap: 10px">
+<a href="https://www.instagram.com/tokon_e.v/" aria-label="Tokon auf Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; box-sizing: border-box; border: 2px solid #FFFFFF; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><path d="M17.5 6.5h.01"></path></svg></a>
+<a href="https://www.facebook.com/profile.php?id=100064395736946" aria-label="Tokon auf Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; box-sizing: border-box; border: 2px solid #FFFFFF; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+<a href="https://wa.me/491744974592" aria-label="Tokon auf WhatsApp" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; box-sizing: border-box; border: 2px solid #FFFFFF; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.9A9 9 0 1 1 8 20.1L3 21z"></path><path d="M9 9.2c0-.7.5-1.2 1-1.2l.8 1.8-.7.9a5.5 5.5 0 0 0 3.2 3.2l.9-.7 1.8.8c0 .5-.5 1-1.2 1A5.8 5.8 0 0 1 9 9.2z"></path></svg></a>
+</div>
+</div>
+</div>
+<div class="tk-reveal" style="aspect-ratio: 16 / 9; box-sizing: border-box; border: 2px dashed #FFB8C5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center">
+<p style="margin: 0; font-size: 15px; color: #FFE3E8">[Karte: Hansastr. 14a, 26723 Emden, lädt erst nach Klick]</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Hansastr.+14a%2C+26723+Emden" style="color: #FFFFFF; font-weight: 700">Route planen</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #000000; color: #A3A3A3; font-size: 15px; line-height: 1.6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px) 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 56px">
+<div class="tk-rise" style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="display: flex; align-items: center; justify-content: center; flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; background: #FFFFFF; overflow: hidden"><img src="/_blob/ef64f9cfc1a0863b90ee0b0978885d36" alt="Logo Tokon e.V." width="56" height="58" style="display: block; width: 56px; height: 58px; object-fit: contain"></span>
+<span style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: 24px; line-height: 1.1; color: #FFFFFF">Tokon e.V.</span>
+</div>
+<p style="margin: 0; max-width: 28em">Verein zur Förderung ostasiatischer Kampfkünste und moderner Selbstschutzkonzepte.</p>
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="/_blob/b899830a3b2b92282804e1046bf64950" alt="Siegel der IMAF Germany" width="52" height="52" style="display: block; flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%">
+<p style="margin: 0; max-width: 22em">Anerkannte Trainingsstätte der IMAF Germany n. e. V.</p>
+</div>
+<div class="tk-social" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="https://wa.me/491744974592" aria-label="WhatsApp" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #555555; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.9A9 9 0 1 1 8 20.1L3 21z"></path><path d="M9 9.2c0-.7.5-1.2 1-1.2l.8 1.8-.7.9a5.5 5.5 0 0 0 3.2 3.2l.9-.7 1.8.8c0 .5-.5 1-1.2 1A5.8 5.8 0 0 1 9 9.2z"></path></svg></a>
+<a href="tel:+491744974592" aria-label="Anrufen" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #555555; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+<a href="mailto:office@tokon-emden.de" aria-label="E-Mail" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #555555; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg></a>
+<a href="https://www.instagram.com/tokon_e.v/" aria-label="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #555555; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><path d="M17.5 6.5h.01"></path></svg></a>
+<a href="https://www.facebook.com/profile.php?id=100064395736946" aria-label="Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #555555; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+</div>
+</div>
+<nav aria-label="Verein" class="tk-rise" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 4px; font-weight: 700; color: #FFFFFF">Verein</p>
+<a href="#verein" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Geschichte und Vorstand</a>
+<a href="https://www.tokon-emden.de/Ueber-Uns/Ehrenmitgliedschaft-im-Tokon-e-V/" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Ehrenmitgliedschaft</a>
+<a href="https://www.tokon-emden.de/Ueber-Uns/Galarie/" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Galerie</a>
+<a href="https://www.tokon-emden.de/Ueber-Uns/Download/" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Downloads</a>
+<a href="https://www.tokon-emden.de/Intern/" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Mitgliederbereich</a>
+</nav>
+<nav aria-label="Rechtliches" class="tk-rise" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 4px; font-weight: 700; color: #FFFFFF">Rechtliches</p>
+<a href="https://www.tokon-emden.de/Impressum/" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Impressum</a>
+<a href="https://www.tokon-emden.de/Datenschutzerklaerung/" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Datenschutz</a>
+<a href="https://www.tokon-emden.de/Links/" style="color: #FFFFFF; text-decoration: none; padding: 4px 0">Links</a>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-top: 24px; border-top: 1px solid #333333">
+<p style="margin: 0">© 2026 Tokon e.V., Emden</p>
+<p style="margin: 0; max-width: 46em; font-size: 13px">Symbolbilder der Disziplinen, sie zeigen keine Mitglieder: Nguyen Hung, Anastase Maragos, Cesar Millan, Krys Amon, Michael Deubner, Vladislav Bychkov und Thao LEE auf Unsplash sowie Pexels.</p>
+</div>
+</div>
+</footer>
+
+<nav class="tk-mbar" aria-label="Schnellkontakt">
+<a href="https://wa.me/491744974592">WhatsApp</a>
+<a href="tel:+491744974592">Anrufen</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Hansastr.+14a%2C+26723+Emden">Route</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#BC002D","options":["#BC002D","#D0021B","#9E1B32"]},"$preview":{"width":1440,"height":5900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    // Kopfzeile: beim Runterscrollen ausblenden, beim Hochscrollen wieder zeigen
+    var self = this;
+    this._lastY = window.scrollY || 0;
+    this._onScroll = function () {
+      var y = window.scrollY || 0;
+      var hidden = !!(self.state && self.state.headerHidden);
+      if (y > 140 && y > self._lastY + 6 && !hidden) {
+        self.setState({ headerHidden: true });
+      } else if ((y < self._lastY - 6 || y < 80) && hidden) {
+        self.setState({ headerHidden: false });
+      }
+      if (Math.abs(y - self._lastY) > 6) { self._lastY = y; }
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); }
+  }
+  renderVals() {
+    var accent = this.props.accent ?? '#BC002D';
+    var picked = (this.state && typeof this.state.picked === 'number') ? this.state.picked : 0;
+    var self = this;
+    var D = [
+      { name: 'Karate-Do', cat: 'Shotokan-Stil', ja: '空手道', reading: 'Karate-dō: der Weg der leeren Hand',
+        text: 'Shotokan gehört zu den bekanntesten Karate-Stilen: tiefe, stabile Stände und kraftvolle, gerade Techniken. Trainiert wird Schritt für Schritt, von Gürtel zu Gürtel.',
+        focus: ['Kihon: Grundtechniken', 'Kata: Formen', 'Kumite: Partnerübungen'],
+        img: '/_blob/0c65f3cbf07c02da7616964fc57514ae', pos: '50% 50%', alt: 'Symbolbild: Karateka bindet den schwarzen Gürtel',
+        times: [{ g: 'Kinder ab 1. Klasse', s: 'Mo und Do, 17:00 - 18:00' }, { g: 'Erwachsene', s: 'Di 18:00 - 19:00, Do 19:00 - 20:00 (alle 14 Tage Kata)' }] },
+      { name: 'Kickboxen', cat: 'Kampfsport', ja: 'キックボクシング', reading: 'Kikku-bokushingu',
+        text: 'Schnelle Kombinationen aus Schlägen und Tritten, dazu Beinarbeit und Ausdauer. Ein forderndes Ganzkörpertraining an Pratze und Sandsack, mit kontrolliertem Sparring.',
+        focus: ['Schlag- und Tritttechnik', 'Kondition', 'Sparring'],
+        img: '/_blob/9785a2a618ac48322fc558dc4b857e4d', pos: '50% 40%', alt: 'Symbolbild: Kickboxer tritt gegen eine Pratze',
+        times: [{ g: 'Kinder ab 9 Jahren', s: 'Di 17:00 - 18:00' }, { g: 'Erwachsene', s: 'Do und Fr, 18:00 - 19:00' }] },
+      { name: 'Nihon Taiho Jutsu', cat: 'Selbstverteidigung', ja: '日本逮捕術', reading: 'Nihon Taiho-jutsu: japanische Festnahmetechnik',
+        text: 'Aus den Festnahmetechniken der japanischen Polizei entwickelt. Hebel, Würfe und Befreiungen zeigen, wie man sich mit Technik statt Kraft durchsetzt.',
+        focus: ['Hebel', 'Würfe', 'Befreiungen'],
+        img: '/_blob/5d4bd4416e6be1a0a2b4baf099d5085c', pos: '50% 60%', alt: 'Symbolbild: zwei Kampfsportler im Haltegriff auf der Matte',
+        times: [{ g: 'Montag', s: '19:00 - 20:00' }] },
+      { name: 'Toyama-Ryu', cat: 'Schwertkunst', ja: '戸山流', reading: 'Toyama-ryū',
+        text: 'Japanische Schwertkunst mit dem Katana: das saubere Ziehen, Schneiden und Zurückführen der Klinge in festen Formen.',
+        focus: ['Battō: Ziehen', 'Kata: Formen', 'Tameshigiri: Testschnitt'],
+        img: '/_blob/fe271b0560f3afe02d1c79a3e9289d10', pos: '50% 60%', alt: 'Symbolbild: Hände ziehen ein Katana',
+        times: [{ g: 'Montag', s: '18:00 - 19:00' }] },
+      { name: 'Kobudo', cat: 'Traditionelle Waffen', ja: '古武道', reading: 'Kobudō: der alte Kampfweg',
+        text: 'Die Kunst der traditionellen Waffen. Mit Bo, Sai, Tonfa und Nunchaku schulst du Koordination, Präzision und Kontrolle.',
+        focus: ['Bo', 'Sai', 'Tonfa'],
+        img: '/_blob/f7b843719ecbc5086c3018beb7b03653', pos: '50% 28%', alt: 'Symbolbild: Kampfkünstler mit Bo-Stab',
+        times: [{ g: 'Erwachsene', s: 'Di 19:00 - 20:00' }] },
+      { name: 'F.I.S.T.', cat: 'Selbstschutz für Kinder', ja: '護身術', reading: 'Freies Individuelles Selbstverteidigung Training',
+        text: 'Selbstverteidigung speziell für Kinder: Gefahren erkennen, Grenzen klar setzen und sich im Ernstfall sicher befreien. Spielerisch, aber mit ernstem Ziel.',
+        focus: ['Selbstbewusstsein', 'Grenzen setzen', 'Befreiungstechniken'],
+        img: '/_blob/b3f2a43ce2c1f3707355e8497a646465', pos: '50% 40%', alt: 'Symbolbild: zwei Kinder beim Sparring mit Schutzausrüstung',
+        times: [{ g: 'Kinder ab 1. Klasse', s: 'Fr 17:00 - 18:00' }] },
+      { name: 'MMA', cat: 'Mixed Martial Arts', ja: '総合格闘技', reading: 'Sōgō kakutōgi: umfassender Kampfsport',
+        text: 'Stand- und Bodenkampf in einem System. Schläge, Tritte, Clinch und Grappling greifen ineinander: Kampfsport in seiner vielseitigsten Form.',
+        focus: ['Striking', 'Clinch', 'Bodenkampf'],
+        img: '/_blob/dcd684f987d6cbab750c2a832e95168f', pos: '50% 55%', alt: 'Symbolbild: MMA-Kämpfer im Bodenkampf',
+        times: [{ g: 'Mittwoch und Freitag', s: '20:00 - 22:00' }] }
+    ];
+    var sidePicked = picked < 0 ? 0 : picked;
+    var narrow = function () { return typeof window !== 'undefined' && window.innerWidth <= 1100; };
+    var panels = D.map(function (d, i) {
+      return {
+        on: i === sidePicked,
+        name: d.name,
+        cat: d.cat,
+        ja: d.ja,
+        reading: d.reading,
+        text: d.text,
+        img: d.img,
+        pos: d.pos,
+        hasImg: d.img.indexOf('/_blob/') === 0,
+        alt: d.alt,
+        times: d.times,
+        focus: d.focus.map(function (f) { return { label: f }; }),
+        wa: 'https://wa.me/491744974592?text=' + encodeURIComponent('Hallo Tokon-Team, ich interessiere mich für ein Probetraining in ' + d.name + '.')
+      };
+    });
+    var items = D.map(function (d, i) {
+      return {
+        name: d.name,
+        cat: d.cat,
+        p: panels[i],
+        open: i === picked,
+        nameColor: i === picked ? accent : '#000000',
+        pressed: i === picked ? 'true' : 'false',
+        pick: function () {
+          var small = narrow();
+          // Auf schmalen Bildschirmen klappt ein zweiter Tipp den Eintrag wieder zu.
+          self.setState({ picked: (small && i === picked) ? -1 : i });
+          if (!small) return;
+          setTimeout(function () {
+            try {
+              var b = document.querySelector('[data-tk-open="true"]');
+              if (b && b.getBoundingClientRect().top < 0) {
+                var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                b.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+              }
+            } catch (e) {}
+          }, 60);
+        }
+      };
+    });
+    var stars = [1, 2, 3, 4, 5].map(function (n) { return { n: n }; });
+    var ticker = D.concat(D).map(function (d) { return { name: d.name, ja: d.ja }; });
+    var headerHidden = !!(this.state && this.state.headerHidden);
+    return {
+      accent: accent, items: items, panels: panels, stars: stars, ticker: ticker,
+      headerY: headerHidden ? '-100%' : '0',
+      showHeader: function () { if (self.state && self.state.headerHidden) { self.setState({ headerHidden: false }); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

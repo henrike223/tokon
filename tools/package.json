@@ -1,0 +1,10 @@
+{
+  "name": "tokon-build",
+  "private": true,
+  "description": "Baut index.html aus source/Main.dc.html",
+  "scripts": { "build": "node build.js" },
+  "devDependencies": {
+    "@fontsource/shippori-mincho-b1": "^5.3.1",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.2"
+  }
+}
