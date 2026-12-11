@@ -176,6 +176,14 @@ section[id]{scroll-margin-top:84px}
 .tk-tbl td::before{content:attr(data-label);flex:0 0 84px;font-size:14px;color:#5C5C5C}
 }
 
+/* Tugenden: auf dem Handy als getrennte Karten */
+@media (max-width:640px){
+.tk-tug ul{flex-direction:column;gap:12px !important}
+.tk-v{flex:none !important;display:grid !important;grid-template-columns:88px 1fr;align-items:center;gap:4px 16px !important;padding:18px !important;border:1px solid #3A3A3A !important;background:rgba(0,0,0,.6)}
+.tk-v .tk-vk{grid-row:1 / span 2;align-self:center !important;height:auto !important;writing-mode:horizontal-tb !important;font-size:40px !important;line-height:1 !important}
+.tk-vt{grid-column:2}
+}
+
 .tk-mbar{display:none}
 @media (max-width:640px){
 .tk-mbar{animation:tk-mbar .7s cubic-bezier(.2,.7,.2,1) 1.2s both;display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#000000;border-top:1px solid #333333}
